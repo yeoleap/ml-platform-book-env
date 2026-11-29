@@ -30,3 +30,8 @@ ch08/holdout/
 ch08/kfp_artifacts/
 ch10/bentoml-home/
 ch10/detector/model_info.json
+
+# ch12: author's dakkabot clone (own .git), Langfuse's official compose file, screenshots
+ch12/dakkabot/
+ch12/langfuse/docker-compose.yml
+ch12/images/

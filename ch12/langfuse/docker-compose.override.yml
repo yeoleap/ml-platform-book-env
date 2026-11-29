@@ -1,0 +1,29 @@
+# ch12: local-only overrides on top of Langfuse's docker-compose.yml (pinned commit b9529a9)
+services:
+  langfuse-worker:
+    environment:
+      TELEMETRY_ENABLED: "false"
+    ports: !reset []            # 3030 is internal; nothing on the Mac needs it
+  langfuse-web:
+    environment:
+      TELEMETRY_ENABLED: "false"
+      # first start creates org, project, API keys and an admin user, so no sign-up clicks
+      LANGFUSE_INIT_ORG_ID: ch12-org
+      LANGFUSE_INIT_ORG_NAME: DataKrypt
+      LANGFUSE_INIT_PROJECT_ID: ch12-dakkabot
+      LANGFUSE_INIT_PROJECT_NAME: dakkabot
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: pk-lf-ch12-local
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: sk-lf-ch12-local
+      LANGFUSE_INIT_USER_EMAIL: admin@datakrypt.local
+      LANGFUSE_INIT_USER_NAME: admin
+      LANGFUSE_INIT_USER_PASSWORD: ch12-local-password
+  # host ports 9000 / 6379 / 5432 collide with the book-env port-forwards; containers talk inside the compose network
+  clickhouse:
+    ports: !reset []
+  redis:
+    ports: !reset []
+  postgres:
+    ports: !reset []
+  minio:
+    ports: !override
+      - 127.0.0.1:9090:9000     # the SDK uploads media through this URL
