@@ -5,6 +5,8 @@ services:
       TELEMETRY_ENABLED: "false"
     ports: !reset []            # 3030 is internal; nothing on the Mac needs it
   langfuse-web:
+    ports: !override
+      - 127.0.0.1:3000:3000     # the official file opens 3000 on every interface; the admin login below is public
     environment:
       TELEMETRY_ENABLED: "false"
       # first start creates org, project, API keys and an admin user, so no sign-up clicks
